@@ -172,3 +172,17 @@ function VotePage() {
     </AppFrame>
   );
 }
+
+function LoadingStep({ label, delay }: { label: string; delay: number }) {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setActive(true), delay);
+    return () => clearTimeout(t);
+  }, [delay]);
+  return (
+    <div className={`flex items-center gap-3 text-sm transition-all duration-500 ${active ? "opacity-100 translate-x-0" : "opacity-40 -translate-x-2"}`}>
+      <div className={`w-2 h-2 rounded-full ${active ? "bg-primary animate-pulse" : "bg-muted"}`} />
+      <span className={active ? "text-foreground" : "text-muted-foreground"}>{label}</span>
+    </div>
+  );
+}
