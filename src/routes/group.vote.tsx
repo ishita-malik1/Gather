@@ -141,14 +141,21 @@ function VotePage() {
         >
           <div className="text-6xl">{card.emoji}</div>
           <h2 className="mt-4 text-3xl font-display font-black leading-tight">{card.name}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{card.area}</p>
-          <p className="mt-1 text-sm font-medium">{ctx.round!.confirmed_slot}</p>
-          <div className="flex flex-wrap gap-2 mt-4">
+          {card.venue && <p className="mt-2 text-sm font-semibold">📍 {card.venue}</p>}
+          {card.address && <p className="text-xs text-muted-foreground">{card.address}</p>}
+          <p className="mt-2 text-sm font-medium">{ctx.round!.confirmed_slot}</p>
+          <div className="flex flex-wrap gap-2 mt-3">
             {card.vibe_tags.map((t) => (
               <span key={t} className="text-xs px-3 py-1 rounded-full bg-secondary">{t}</span>
             ))}
+            {card.price_per_person && (
+              <span className="text-xs px-3 py-1 rounded-full bg-secondary">💵 {card.price_per_person}</span>
+            )}
           </div>
           <p className="mt-4 text-base leading-relaxed">{card.description}</p>
+          {card.tip && (
+            <p className="mt-3 text-xs text-muted-foreground italic border-l-2 border-primary pl-3">💡 {card.tip}</p>
+          )}
         </div>
 
         <div className="flex justify-center gap-6 mt-8">
