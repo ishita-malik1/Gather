@@ -9,6 +9,10 @@ const EventSchema = z.object({
   area: z.string(),
   vibe_tags: z.array(z.string()).length(2),
   description: z.string(),
+  venue: z.string(),
+  address: z.string(),
+  price_per_person: z.string(),
+  tip: z.string().optional(),
 });
 
 const ResponseSchema = z.object({ events: z.array(EventSchema).length(5) });
