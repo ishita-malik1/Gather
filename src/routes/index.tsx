@@ -239,10 +239,12 @@ function DashboardPage() {
               <h2 className="text-2xl font-display font-bold mt-1">{ctx.round.winning_event.name}</h2>
               <p className="text-sm text-muted-foreground">{ctx.round.winning_event.area} · {ctx.round.confirmed_slot}</p>
             </div>
+          ) : !enoughMembers ? (
+            <p className="text-base mt-2">Your crew needs at least 3 people before we can start picking times. Share your invite code 👇</p>
           ) : (
             <p className="text-base mt-2">{nudge(activeProgress)}</p>
           )}
-          {ctx.round && ctx.round.status !== "confirmed" && (
+          {ctx.round && ctx.round.status !== "confirmed" && enoughMembers && (
             <div className="mt-4 flex gap-1.5">
               {ctx.members.map((m) => {
                 const done = ctx.round!.status === "availability" ? submittedSet.has(m.user_id) : votedSet.has(m.user_id);
@@ -258,7 +260,8 @@ function DashboardPage() {
           )}
           <button
             onClick={primaryCtaAction}
-            className="mt-6 w-full rounded-2xl bg-primary text-primary-foreground py-4 font-semibold transition-transform active:scale-[0.98]"
+            disabled={ctaDisabled}
+            className="mt-6 w-full rounded-2xl bg-primary text-primary-foreground py-4 font-semibold transition-transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {primaryCtaLabel}
           </button>
