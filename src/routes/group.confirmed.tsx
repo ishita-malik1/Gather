@@ -54,7 +54,7 @@ function ConfirmedPage() {
     );
   }
 
-  const ev = round.winning_event as { name: string; emoji: string; area: string; description?: string };
+  const ev = round.winning_event as { name: string; emoji: string; area: string; description?: string; venue?: string; address?: string; price_per_person?: string; tip?: string };
   const slotLabel = round.confirmed_slot ?? "";
   // Parse "Sat afternoon — 3:00 pm" etc — derive day + start hour
   const dayMatch = slotLabel.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/);
