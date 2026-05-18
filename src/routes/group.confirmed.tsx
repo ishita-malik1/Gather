@@ -4,7 +4,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { AppFrame } from "@/components/app-frame";
 import { supabase } from "@/integrations/supabase/client";
 import { getCurrentGroupAndRound, nextDateForDay } from "@/lib/round-logic";
-import { ArrowLeft, CalendarPlus } from "lucide-react";
+import { ArrowLeft, CalendarPlus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import type { DayKey } from "@/lib/gather";
 
 export const Route = createFileRoute("/group/confirmed")({
