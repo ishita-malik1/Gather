@@ -40,14 +40,18 @@ export interface EventIdea {
   area: string;
   vibe_tags: string[];
   description: string;
+  venue?: string;
+  address?: string;
+  price_per_person?: string;
+  tip?: string;
 }
 
 export const FALLBACK_EVENTS: EventIdea[] = [
-  { name: "Prospect Park Picnic", emoji: "🧺", area: "Park Slope, Brooklyn", vibe_tags: ["🌿 Outdoors", "💸 Budget-friendly"], description: "Bring snacks, find a spot, do nothing productive." },
-  { name: "Pottery Class", emoji: "🏺", area: "Williamsburg, Brooklyn", vibe_tags: ["🎨 Creative", "👐 Hands-on"], description: "Make something ugly together and call it art." },
-  { name: "Jazz Brunch", emoji: "🎷", area: "Harlem, NYC", vibe_tags: ["🎶 Live music", "🍳 Food"], description: "Good eggs, better music, great company." },
-  { name: "Brooklyn Museum", emoji: "🖼️", area: "Crown Heights, Brooklyn", vibe_tags: ["🎨 Art", "💸 Mid-range"], description: "Wander galleries and pretend to understand everything." },
-  { name: "Board Game Cafe", emoji: "🎲", area: "Bushwick, Brooklyn", vibe_tags: ["🎮 Games", "☕ Casual"], description: "Pick a game, lose gracefully, order another round." },
+  { name: "Sunset Picnic in Prospect Park", emoji: "🧺", area: "Park Slope, Brooklyn", venue: "Long Meadow, Prospect Park", address: "Prospect Park West & 9th St entrance, Brooklyn, NY", price_per_person: "$10–$20 (BYO snacks)", vibe_tags: ["🌿 Outdoors", "💸 Budget-friendly"], description: "Meet at the 9th St entrance, grab spreads from Union Market on the way in, and post up on Long Meadow with a blanket as the sun drops behind the trees.", tip: "Bring a blanket — the lawn fills up fast on weekends." },
+  { name: "Hands-on Pottery Wheel Class", emoji: "🏺", area: "Williamsburg, Brooklyn", venue: "BKLYN CLAY", address: "210 Cook St, Brooklyn, NY 11206", price_per_person: "$65 intro class", vibe_tags: ["🎨 Creative", "👐 Hands-on"], description: "Two-hour beginner wheel session where everyone walks out with a (probably wonky) mug. Instructor-led, aprons provided, no experience needed.", tip: "Wear clothes you don't mind getting muddy." },
+  { name: "Live Jazz Brunch at Minton's", emoji: "🎷", area: "Harlem, NYC", venue: "Minton's Playhouse", address: "206 W 118th St, New York, NY 10026", price_per_person: "$45–$65 with one cocktail", vibe_tags: ["🎶 Live music", "🍳 Food"], description: "Historic Harlem jazz room running a Sunday brunch set with shrimp & grits, bottomless mimosas, and a tight live trio from 11:30am.", tip: "Reservations required — book at least a week ahead." },
+  { name: "Brooklyn Museum + Botanic Garden Combo", emoji: "🖼️", area: "Crown Heights, Brooklyn", venue: "Brooklyn Museum", address: "200 Eastern Pkwy, Brooklyn, NY 11238", price_per_person: "$25 museum + $18 garden", vibe_tags: ["🎨 Art", "💸 Mid-range"], description: "Wander the African art wing, grab coffee at The Counter, then cross the plaza for an afternoon walk through the cherry esplanade next door.", tip: "First Saturdays are free admission with extended hours." },
+  { name: "Board Games & Bites at Hex & Co.", emoji: "🎲", area: "Upper West Side, NYC", venue: "Hex & Co.", address: "2911 Broadway, New York, NY 10025", price_per_person: "$10 cover + food/drinks", vibe_tags: ["🎮 Games", "☕ Casual"], description: "A 1000+ game library, full bar, and pizza/sandwich menu. Staff 'game gurus' will teach you something new in five minutes if you're stuck.", tip: "Grab a table near the back — it's quieter for strategy games." },
 ];
 
 export const INTERESTS = [
