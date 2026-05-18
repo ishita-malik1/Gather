@@ -78,9 +78,26 @@ function VotePage() {
   if (!ctx || loadingIdeas) {
     return (
       <AppFrame>
-        <div className="px-6 pt-20 text-center">
-          <div className="animate-pulse rounded-3xl bg-card border h-96" style={{ boxShadow: "var(--shadow-card)" }} />
-          <p className="mt-6 text-muted-foreground italic">Finding ideas your whole crew will love…</p>
+        <div className="px-6 pt-20 pb-12 flex flex-col items-center text-center">
+          <div className="relative w-32 h-32">
+            <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
+            <div className="absolute inset-3 rounded-full bg-primary/30 animate-pulse" />
+            <div
+              className="absolute inset-0 flex items-center justify-center text-5xl"
+              style={{ animation: "spin 6s linear infinite" }}
+            >
+              ✨
+            </div>
+          </div>
+          <p className="mt-8 text-xl font-display font-bold">Cooking up ideas…</p>
+          <p className="mt-2 text-sm text-muted-foreground max-w-xs">
+            Scanning your neighborhood for real venues that fit everyone's vibe.
+          </p>
+          <div className="mt-8 w-full max-w-xs space-y-2">
+            <LoadingStep label="Pulling everyone's preferences" delay={0} />
+            <LoadingStep label="Picking a central meeting area" delay={600} />
+            <LoadingStep label="Finding 5 perfect spots" delay={1200} />
+          </div>
         </div>
       </AppFrame>
     );
