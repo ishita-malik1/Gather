@@ -157,10 +157,12 @@ function DashboardPage() {
   const votedSet = new Set(ctx.votedUserIds);
   const total = ctx.members.length;
 
+  const enoughMembers = total >= 3;
   let activeProgress = 0;
   let primaryCtaLabel = "Start a round";
   let primaryCtaAction = async () => { await startNewRound(ctx, user!.id); await loadCtx(); };
   let statusLabel = "No active round";
+  let ctaDisabled = false;
 
   if (ctx.round) {
     if (ctx.round.status === "availability") {
@@ -181,6 +183,14 @@ function DashboardPage() {
       statusLabel = "Round failed — generating new options";
       primaryCtaLabel = "Start fresh round";
     }
+  }
+
+  // Gate everything before we have 3 members — except viewing a confirmed hangout
+  if (!enoughMembers && ctx.round?.status !== "confirmed") {
+    statusLabel = "Waiting for the crew";
+    primaryCtaLabel = "Invite more friends to start";
+    ctaDisabled = true;
+    primaryCtaAction = async () => {};
   }
 
   return (
