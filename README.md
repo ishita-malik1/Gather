@@ -4,7 +4,7 @@ Friends stop meeting up not because they stop caring, but because coordinating a
 
 Gather removes the organizer entirely. The app runs an automated loop: collect availability, generate event ideas with AI, get the group to vote, and drop a calendar block on everyone's phone. Nobody leads. Nobody follows up. It just happens.
 
-For the full product thinking behind this project, including problem framing, design decisions, trade-offs, and what was deliberately left out, see [product thinking](./product=thinking.md).
+For the full product thinking behind this project, including problem framing, design decisions, trade-offs, and what was deliberately left out, see [product thinking](product=thinking.md).
 
 ---
 
