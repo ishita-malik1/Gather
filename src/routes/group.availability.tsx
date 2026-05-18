@@ -35,6 +35,11 @@ function AvailabilityPage() {
     (async () => {
       const c = await getCurrentGroupAndRound(user.id);
       if (!c?.round) { navigate({ to: "/" }); return; }
+      if (c.memberIds.length < 3) {
+        toast.error("You need at least 3 members in the group first");
+        navigate({ to: "/" });
+        return;
+      }
       setCtx(c);
       const { data: subs } = await supabase
         .from("availability_submissions")
