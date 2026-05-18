@@ -9,38 +9,121 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GroupVoteRouteImport } from './routes/group.vote'
+import { Route as GroupConfirmedRouteImport } from './routes/group.confirmed'
+import { Route as GroupAvailabilityRouteImport } from './routes/group.availability'
 
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GroupVoteRoute = GroupVoteRouteImport.update({
+  id: '/group/vote',
+  path: '/group/vote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupConfirmedRoute = GroupConfirmedRouteImport.update({
+  id: '/group/confirmed',
+  path: '/group/confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupAvailabilityRoute = GroupAvailabilityRouteImport.update({
+  id: '/group/availability',
+  path: '/group/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/onboarding': typeof OnboardingRoute
+  '/group/availability': typeof GroupAvailabilityRoute
+  '/group/confirmed': typeof GroupConfirmedRoute
+  '/group/vote': typeof GroupVoteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/onboarding': typeof OnboardingRoute
+  '/group/availability': typeof GroupAvailabilityRoute
+  '/group/confirmed': typeof GroupConfirmedRoute
+  '/group/vote': typeof GroupVoteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/onboarding': typeof OnboardingRoute
+  '/group/availability': typeof GroupAvailabilityRoute
+  '/group/confirmed': typeof GroupConfirmedRoute
+  '/group/vote': typeof GroupVoteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/onboarding'
+    | '/group/availability'
+    | '/group/confirmed'
+    | '/group/vote'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/onboarding'
+    | '/group/availability'
+    | '/group/confirmed'
+    | '/group/vote'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/onboarding'
+    | '/group/availability'
+    | '/group/confirmed'
+    | '/group/vote'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LoginRoute: typeof LoginRoute
+  OnboardingRoute: typeof OnboardingRoute
+  GroupAvailabilityRoute: typeof GroupAvailabilityRoute
+  GroupConfirmedRoute: typeof GroupConfirmedRoute
+  GroupVoteRoute: typeof GroupVoteRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +131,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/group/vote': {
+      id: '/group/vote'
+      path: '/group/vote'
+      fullPath: '/group/vote'
+      preLoaderRoute: typeof GroupVoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group/confirmed': {
+      id: '/group/confirmed'
+      path: '/group/confirmed'
+      fullPath: '/group/confirmed'
+      preLoaderRoute: typeof GroupConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group/availability': {
+      id: '/group/availability'
+      path: '/group/availability'
+      fullPath: '/group/availability'
+      preLoaderRoute: typeof GroupAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LoginRoute: LoginRoute,
+  OnboardingRoute: OnboardingRoute,
+  GroupAvailabilityRoute: GroupAvailabilityRoute,
+  GroupConfirmedRoute: GroupConfirmedRoute,
+  GroupVoteRoute: GroupVoteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
