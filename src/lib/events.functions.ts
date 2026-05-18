@@ -111,7 +111,7 @@ Only suggest activities that realistically exist within the stated travel distan
       // persist on round
       await supabase
         .from("rounds")
-        .update({ event_ideas: parsed.data.events as unknown as object })
+        .update({ event_ideas: parsed.data.events as never })
         .eq("id", data.roundId);
 
       return { events: parsed.data.events, fallback: false };
