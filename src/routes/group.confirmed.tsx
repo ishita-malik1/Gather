@@ -144,6 +144,26 @@ function ConfirmedPage() {
           <CalendarPlus className="w-5 h-5" /> Add to calendar
         </button>
 
+        {ctx.group.admin_id === user!.id && (
+          <button
+            onClick={async () => {
+              if (!confirm("Reset this confirmed hangout? (admin/testing only)")) return;
+              const { error } = await supabase
+                .from("rounds")
+                .update({ status: "availability", winning_event: null, confirmed_slot: null, event_ideas: null })
+                .eq("id", round.id);
+              if (error) { toast.error(error.message); return; }
+              await supabase.from("event_votes").delete().eq("round_id", round.id);
+              await supabase.from("availability_submissions").delete().eq("round_id", round.id);
+              toast.success("Round reset");
+              navigate({ to: "/" });
+            }}
+            className="mt-3 w-full rounded-2xl border border-destructive/40 text-destructive py-3 text-sm font-semibold inline-flex items-center justify-center gap-2"
+          >
+            <Trash2 className="w-4 h-4" /> Delete confirmed event (admin)
+          </button>
+        )}
+
         <p className="text-center text-sm text-muted-foreground mt-6">
           Next round starts in ~{freqDays} days
         </p>
