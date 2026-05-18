@@ -9,6 +9,10 @@ const EventSchema = z.object({
   area: z.string(),
   vibe_tags: z.array(z.string()).length(2),
   description: z.string(),
+  venue: z.string(),
+  address: z.string(),
+  price_per_person: z.string(),
+  tip: z.string().optional(),
 });
 
 const ResponseSchema = z.object({ events: z.array(EventSchema).length(5) });
@@ -75,11 +79,11 @@ export const generateEventIdeas = createServerFn({ method: "POST" })
             {
               role: "system",
               content:
-                "You are a local experience curator. Generate exactly 5 unique group hangout ideas. Return ONLY valid JSON matching the schema, no markdown, no backticks.",
+                "You are a local experience curator who knows real venues, neighborhoods, and businesses. Generate exactly 5 unique group hangout ideas at real public venues. NEVER suggest hosting at someone's home, apartment, or 'someone's place' — every idea must take place at a real bookable/visitable business, park, or public space. Return ONLY valid JSON matching the schema, no markdown, no backticks.",
             },
             {
               role: "user",
-              content: `Generate 5 hangout ideas for a group of friends.
+              content: `Generate 5 specific, detailed hangout ideas for a group of friends.
 Member locations: ${locations.join("; ") || "unspecified — pick a central neighborhood"}
 Pick a sensible central meeting area from those locations.
 Max travel distance: ${radiusDesc}
@@ -88,7 +92,14 @@ Budget per person: up to $${minBudget}
 Dietary needs: ${dietary}
 Interests: ${interests}
 
-Only suggest activities that realistically exist within the stated travel distance from the central area. Return JSON: { "events": [{ name, emoji, area, vibe_tags (array of exactly 2 strings, each with a leading emoji), description (max 15 words) }] }`,
+Requirements for EVERY idea:
+- Must be a real, named public venue (restaurant, bar, park, museum, class studio, activity space, etc.). NO house parties, NO "host at someone's place", NO generic "your apartment".
+- Include the specific venue name and a real street address in that neighborhood.
+- Description must be 2-3 sentences (30-50 words) explaining what they'll actually do there — be concrete about food/drinks/activities, not vague.
+- Include a price_per_person estimate as a string (e.g. "$20-$35 with one drink").
+- Include a short tip (one sentence) — booking advice, what to bring, best time to arrive, etc.
+
+Only suggest venues that realistically exist within the stated travel distance from the central area. Return JSON: { "events": [{ name, emoji, area, venue, address, price_per_person, vibe_tags (array of exactly 2 strings, each with a leading emoji), description, tip }] }`,
             },
           ],
           response_format: { type: "json_object" },

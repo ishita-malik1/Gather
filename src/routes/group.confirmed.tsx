@@ -54,7 +54,7 @@ function ConfirmedPage() {
     );
   }
 
-  const ev = round.winning_event as { name: string; emoji: string; area: string; description?: string };
+  const ev = round.winning_event as { name: string; emoji: string; area: string; description?: string; venue?: string; address?: string; price_per_person?: string; tip?: string };
   const slotLabel = round.confirmed_slot ?? "";
   // Parse "Sat afternoon — 3:00 pm" etc — derive day + start hour
   const dayMatch = slotLabel.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/);
@@ -78,8 +78,8 @@ function ConfirmedPage() {
       `DTSTART:${fmt(eventDate)}`,
       `DTEND:${fmt(end)}`,
       `SUMMARY:${ctx.group.name} — ${ev.name}`,
-      `LOCATION:${ev.area}`,
-      `DESCRIPTION:${ev.description ?? ""}`,
+      `LOCATION:${ev.venue ? `${ev.venue}, ${ev.address ?? ev.area}` : ev.area}`,
+      `DESCRIPTION:${ev.description ?? ""}${ev.tip ? `\\n\\nTip: ${ev.tip}` : ""}`,
       "END:VEVENT", "END:VCALENDAR",
     ].join("\r\n");
     const blob = new Blob([ics], { type: "text/calendar" });
@@ -102,8 +102,11 @@ function ConfirmedPage() {
         <div className="mt-6 rounded-3xl bg-card border p-6" style={{ boxShadow: "var(--shadow-float)" }}>
           <div className="text-6xl">{ev.emoji}</div>
           <h2 className="text-3xl font-display font-black mt-3">{ev.name}</h2>
-          <p className="text-sm text-muted-foreground mt-1">{ev.area}</p>
+          {ev.venue && <p className="text-sm font-semibold mt-2">📍 {ev.venue}</p>}
+          <p className="text-xs text-muted-foreground">{ev.address ?? ev.area}</p>
+          {ev.price_per_person && <p className="text-xs text-muted-foreground mt-1">💵 {ev.price_per_person}</p>}
           {ev.description && <p className="text-base mt-3">{ev.description}</p>}
+          {ev.tip && <p className="text-xs text-muted-foreground italic border-l-2 border-primary pl-3 mt-3">💡 {ev.tip}</p>}
 
           <div className="mt-5 pt-5 border-t border-dashed border-border space-y-2">
             <div className="flex items-baseline justify-between">

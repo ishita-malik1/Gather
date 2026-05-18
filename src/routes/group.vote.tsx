@@ -33,6 +33,11 @@ function VotePage() {
     (async () => {
       const c = await getCurrentGroupAndRound(user.id);
       if (!c?.round) { navigate({ to: "/" }); return; }
+      if (c.memberIds.length < 3) {
+        toast.error("You need at least 3 members in the group first");
+        navigate({ to: "/" });
+        return;
+      }
       setCtx(c);
       if (c.round.status === "confirmed") { navigate({ to: "/group/confirmed" }); return; }
       try {
@@ -73,9 +78,26 @@ function VotePage() {
   if (!ctx || loadingIdeas) {
     return (
       <AppFrame>
-        <div className="px-6 pt-20 text-center">
-          <div className="animate-pulse rounded-3xl bg-card border h-96" style={{ boxShadow: "var(--shadow-card)" }} />
-          <p className="mt-6 text-muted-foreground italic">Finding ideas your whole crew will love…</p>
+        <div className="px-6 pt-20 pb-12 flex flex-col items-center text-center">
+          <div className="relative w-32 h-32">
+            <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
+            <div className="absolute inset-3 rounded-full bg-primary/30 animate-pulse" />
+            <div
+              className="absolute inset-0 flex items-center justify-center text-5xl"
+              style={{ animation: "spin 6s linear infinite" }}
+            >
+              ✨
+            </div>
+          </div>
+          <p className="mt-8 text-xl font-display font-bold">Cooking up ideas…</p>
+          <p className="mt-2 text-sm text-muted-foreground max-w-xs">
+            Scanning your neighborhood for real venues that fit everyone's vibe.
+          </p>
+          <div className="mt-8 w-full max-w-xs space-y-2">
+            <LoadingStep label="Pulling everyone's preferences" delay={0} />
+            <LoadingStep label="Picking a central meeting area" delay={600} />
+            <LoadingStep label="Finding 5 perfect spots" delay={1200} />
+          </div>
         </div>
       </AppFrame>
     );
@@ -119,14 +141,21 @@ function VotePage() {
         >
           <div className="text-6xl">{card.emoji}</div>
           <h2 className="mt-4 text-3xl font-display font-black leading-tight">{card.name}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{card.area}</p>
-          <p className="mt-1 text-sm font-medium">{ctx.round!.confirmed_slot}</p>
-          <div className="flex flex-wrap gap-2 mt-4">
+          {card.venue && <p className="mt-2 text-sm font-semibold">📍 {card.venue}</p>}
+          {card.address && <p className="text-xs text-muted-foreground">{card.address}</p>}
+          <p className="mt-2 text-sm font-medium">{ctx.round!.confirmed_slot}</p>
+          <div className="flex flex-wrap gap-2 mt-3">
             {card.vibe_tags.map((t) => (
               <span key={t} className="text-xs px-3 py-1 rounded-full bg-secondary">{t}</span>
             ))}
+            {card.price_per_person && (
+              <span className="text-xs px-3 py-1 rounded-full bg-secondary">💵 {card.price_per_person}</span>
+            )}
           </div>
           <p className="mt-4 text-base leading-relaxed">{card.description}</p>
+          {card.tip && (
+            <p className="mt-3 text-xs text-muted-foreground italic border-l-2 border-primary pl-3">💡 {card.tip}</p>
+          )}
         </div>
 
         <div className="flex justify-center gap-6 mt-8">
@@ -148,5 +177,19 @@ function VotePage() {
         </div>
       </div>
     </AppFrame>
+  );
+}
+
+function LoadingStep({ label, delay }: { label: string; delay: number }) {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setActive(true), delay);
+    return () => clearTimeout(t);
+  }, [delay]);
+  return (
+    <div className={`flex items-center gap-3 text-sm transition-all duration-500 ${active ? "opacity-100 translate-x-0" : "opacity-40 -translate-x-2"}`}>
+      <div className={`w-2 h-2 rounded-full ${active ? "bg-primary animate-pulse" : "bg-muted"}`} />
+      <span className={active ? "text-foreground" : "text-muted-foreground"}>{label}</span>
+    </div>
   );
 }
