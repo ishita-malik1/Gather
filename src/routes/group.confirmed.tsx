@@ -78,8 +78,8 @@ function ConfirmedPage() {
       `DTSTART:${fmt(eventDate)}`,
       `DTEND:${fmt(end)}`,
       `SUMMARY:${ctx.group.name} — ${ev.name}`,
-      `LOCATION:${ev.area}`,
-      `DESCRIPTION:${ev.description ?? ""}`,
+      `LOCATION:${ev.venue ? `${ev.venue}, ${ev.address ?? ev.area}` : ev.area}`,
+      `DESCRIPTION:${ev.description ?? ""}${ev.tip ? `\\n\\nTip: ${ev.tip}` : ""}`,
       "END:VEVENT", "END:VCALENDAR",
     ].join("\r\n");
     const blob = new Blob([ics], { type: "text/calendar" });
