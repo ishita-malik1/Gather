@@ -6,6 +6,7 @@ Gather removes the organizer entirely. The app runs an automated loop: collect a
 
 For the full product thinking behind this project, including problem framing, design decisions, trade-offs, and what was deliberately left out, see [product thinking](product-thinking.md)
 
+Link to the app - [link](https://gather-im.lovable.app)
 ---
 
 ## Who this is for
